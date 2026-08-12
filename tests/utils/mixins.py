@@ -1,6 +1,6 @@
 from pprint import pprint
 from sys import stderr
-from typing import ClassVar, Sequence, Protocol, Any, Iterator, Self
+from typing import ClassVar, Sequence, Protocol, Any, Iterator
 from contextlib import contextmanager
 import warnings
 
@@ -8,6 +8,18 @@ from io import StringIO
 import raimad as rai
 from raimad.types import Geoms, Poly
 from raimad.typing import CompoLike
+
+import subprocess
+import threading
+import queue
+
+try:
+    from typing import Self
+except ImportError:
+    # py3.9 and lower
+    from typing_extensions import Self
+
+
 
 from unittest import TestCase
 
@@ -231,4 +243,5 @@ class GeomsEqual():
             {f"layer{i}": geoms for i, geoms in enumerate(expected.values())},
             epsilon
             )
+
 

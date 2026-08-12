@@ -10,7 +10,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "raimad"
-version = "1.3.0"
+version = "1.3.1"
 description = """RAIMAD Astronomical Instrument MAsk Designer"""
 authors = [
 	{name = "maybetree", email = "maybetree48@proton.me"}
@@ -28,7 +28,7 @@ dependencies = [
 [project.optional-dependencies]
 dev = [
 	"numpy",
-	"cift",
+	"cift==0.1.4",
 	"mypy",
 	"ipython",
 	]
@@ -42,12 +42,14 @@ raimad = "raimad.cli:cli"
 exclude = [
     "tests/*",
     "benchmarks/*",
-    "mypy-experiments/*",
+    "experiments/*",
     #"docparse.py",  # TODO finish docstrings
     #"boundpoint.py",  # TODO finish docstrings
     #"ansec.py",  # TODO finish docstrings
     #"bbox.py",  # TODO finish docstrings
-    'scripts/paper-bibtex-line-breaks.py',  # that script is a mess
+    'scripts/find-reviewers.py',  # that script is a mess
+    'scripts/paper-bibtex-line-breaks.py',  # this script is also a mess
+    'src/raimad/pkg_templates/__init__.py',  # ???empty file?
     ]
 select = [
     "E",
@@ -81,8 +83,11 @@ files = [
 # Exclude specific files
 exclude = [
 	'tests/test_cif_noreuse.py',  # TODO cift type hints!
+	'tests/test_cif_rounding.py',  # TODO cift type hints!
 	'tests/test_cif_layer_names.py',  # TODO cift type hints!
+	'tests/test_units.py',  # TODO cift type hints!
 	'scripts/paper-bibtex-line-breaks.py',  # that script is a mess
+	'scripts/find-reviewers.py',  # this one also
 	]
 
 # don't complain about missing -> None return annotation
@@ -104,7 +109,7 @@ disallow_untyped_defs = false
 # and never runs on the end-user's machine.
 [[tool.mypy.overrides]]
 strict = false
-module = 'tests.utils'
+module = 'tests.utils.mixins'
 disable_error_code = ["attr-defined"]
 
 # The nested annotation classes inside compo class system
